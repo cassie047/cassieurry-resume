@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Card from "@/components/Card";
 import Cat from "@/components/Cat";
+import Highlights from "@/components/Highlights";
+import More from "@/components/More";
+import Tags from "@/components/Tags";
 import { aboutParagraphs } from "@/content/about";
 import { coursework, jobs, skills, volunteering } from "@/content/experience";
 import { profile } from "@/content/profile";
@@ -12,84 +15,102 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const opening = aboutParagraphs.slice(0, 2);
+  const rest = aboutParagraphs.slice(2);
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 sm:space-y-10">
       <Card>
-        <div className="flex flex-col gap-8 sm:flex-row-reverse sm:justify-between">
-          <div className="flex shrink-0 items-end gap-6 sm:flex-col sm:items-center sm:justify-start">
-            <Image
-              src="/images/cassie-urry.jpg"
-              alt="Cassie Urry smiling, with long brown hair and tortoiseshell glasses"
-              width={457}
-              height={640}
-              sizes="(min-width: 640px) 208px, 160px"
-              loading="eager"
-              className="h-auto w-40 rounded-lg sm:w-52"
-            />
-            <Cat name="cat-sitting" className="h-auto w-24" />
-          </div>
-          <div className="max-w-prose">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-start lg:gap-14">
+          <Image
+            src="/images/cassie-urry.jpg"
+            alt="Cassie Urry smiling, with long brown hair and tortoiseshell glasses"
+            width={457}
+            height={640}
+            sizes="(min-width: 640px) 240px, 176px"
+            loading="eager"
+            className="h-auto w-44 shrink-0 rounded-lg sm:w-60"
+          />
+          <div className="max-w-prose text-lg leading-relaxed">
             <h1 className="text-4xl font-semibold tracking-tight">About</h1>
-            <div className="mt-6 space-y-4">
-              {aboutParagraphs.map((paragraph) => (
+            <div className="mt-6 space-y-5">
+              {opening.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            <More label="Read more about me">
+              <div className="space-y-5">
+                {rest.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </More>
           </div>
         </div>
       </Card>
 
       <Card>
-        <h2 className="text-2xl font-semibold">Education</h2>
-        <h3 className="mt-4 font-semibold">{profile.degree}</h3>
-        <p className="text-muted">
-          {profile.school}, {profile.college} · Expected {profile.graduation}
-        </p>
-        <p className="mt-2">Coursework: {coursework.join(", ")}</p>
-      </Card>
-
-      <Card>
-        <h2 className="text-2xl font-semibold">Experience</h2>
-        {jobs.map((job) => (
-          <div key={job.company} className="mt-4">
-            <h3 className="font-semibold">
-              {job.company}, {job.title}
-            </h3>
-            <p className="text-muted">
-              {job.dates} · {job.location}
-            </p>
-            <ul className="mt-2 max-w-prose list-disc space-y-2 pl-5">
-              {job.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="text-2xl font-semibold">Experience</h2>
+          <Cat name="cat-laptop" className="h-auto w-20 sm:w-28" />
+        </div>
+        <div className="mt-6 grid items-start gap-10 lg:grid-cols-2">
+          {jobs.map((job) => (
+            <div key={job.company}>
+              <h3 className="text-lg font-semibold">
+                {job.company}, {job.title}
+              </h3>
+              <p className="text-muted">
+                {job.dates} · {job.location}
+              </p>
+              <Highlights
+                items={job.highlights}
+                label={`More about ${job.company}`}
+              />
+            </div>
+          ))}
+        </div>
       </Card>
 
       <Card>
         <h2 className="text-2xl font-semibold">Skills</h2>
-        <dl className="mt-4 space-y-3">
+        <div className="mt-6 grid gap-8 lg:grid-cols-2">
           {skills.map((skill) => (
             <div key={skill.group}>
-              <dt className="font-semibold">{skill.group}</dt>
-              <dd>{skill.items.join(", ")}</dd>
+              <h3 className="mb-3 font-semibold">{skill.group}</h3>
+              <Tags items={skill.items} />
             </div>
           ))}
-        </dl>
+        </div>
       </Card>
 
-      <Card>
-        <h2 className="text-2xl font-semibold">Leadership and volunteering</h2>
-        <dl className="mt-4 space-y-3">
-          {volunteering.map((item) => (
-            <div key={item.name}>
-              <dt className="font-semibold">{item.name}</dt>
-              <dd className="max-w-prose">{item.detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </Card>
+      <div className="grid gap-6 sm:gap-10 lg:grid-cols-2">
+        <Card>
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-semibold">Education</h2>
+            <Cat name="cat-sitting" className="h-auto w-16 sm:w-20" />
+          </div>
+          <h3 className="mt-6 text-lg font-semibold">{profile.degree}</h3>
+          <p className="mt-1 text-muted">{profile.school}</p>
+          <p className="text-muted">{profile.college}</p>
+          <p className="text-muted">Expected {profile.graduation}</p>
+          <More label="See coursework">
+            <Tags items={coursework} />
+          </More>
+        </Card>
+
+        <Card>
+          <h2 className="text-2xl font-semibold">Leadership and volunteering</h2>
+          <div className="mt-6 space-y-6">
+            {volunteering.map((item) => (
+              <div key={item.name}>
+                <h3 className="text-lg font-semibold">{item.name}</h3>
+                <p className="mt-1 max-w-prose leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </div>
     </div>
   );
 }

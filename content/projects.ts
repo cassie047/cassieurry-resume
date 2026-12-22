@@ -43,8 +43,8 @@ export const projects: Project[] = [
     team: "Five-person team",
     technologies: ["C++", "Qt", "Jira", "GitHub"],
     highlights: [
-      "Planned, wrote and assigned the team’s Jira sprint tickets",
       "Extended an open-source Qt paint program with a Sprite Mode, covering both interface and backend logic",
+      "Planned, wrote and assigned the team’s Jira sprint tickets",
       "Built mirrored pen drawing and co-developed a Move tool over two Agile sprints with code reviews",
     ],
   },

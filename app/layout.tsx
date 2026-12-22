@@ -21,7 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <div className="page-background" />
         <Header />
-        <main className="page-column flex-1 py-10 sm:py-16">
+        <main className="page-column flex-1 py-8 sm:py-14">
           {children}
         </main>
         <Footer />

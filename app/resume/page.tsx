@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
-    <>
+    <div className="mx-auto max-w-4xl">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-4xl font-semibold tracking-tight">Resume</h1>
         <a
@@ -34,6 +34,6 @@ export default function ResumePage() {
         />
       </a>
       <p className="mt-4 text-muted">Select the preview to open the full PDF.</p>
-    </>
+    </div>
   );
 }

@@ -16,7 +16,7 @@ export default function ProjectsPage() {
         <Cat name="cat-on-terminal" className="h-auto w-40 sm:w-48" />
         <h1 className="text-4xl font-semibold tracking-tight">Projects</h1>
       </div>
-      <div className="mt-8 space-y-6">
+      <div className="mt-10 grid items-start gap-6 sm:gap-10 lg:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard key={project.title} project={project} />
         ))}
