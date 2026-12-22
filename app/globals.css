@@ -8,36 +8,30 @@
   --accent: #be185d;
   --card: #ffffff;
   --page-image: url("/backgrounds/cat-corner-pattern-phone.svg");
-
-  /* How much "cover" scales the phone artwork, which is 1080 by 1920. */
-  --art-scale: max(100vw / 1080, 100vh / 1920);
-  --cat-height: calc(311 * var(--art-scale));
 }
 
 /* Wider screens use the desktop artwork, which is 1920 by 1080. */
 @media (min-width: 768px) {
   :root {
     --page-image: url("/backgrounds/cat-corner-pattern-desktop.svg");
-    --art-scale: max(100vw / 1920, 100vh / 1080);
-    --cat-height: calc(270 * var(--art-scale));
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #1c1917;
-    --foreground: #f5f5f4;
-    --muted: #d6d3d1;
-    --border: #57404a;
+    --background: #1f1019;
+    --foreground: #fdf2f8;
+    --muted: #dcc8d3;
+    --border: #5a3248;
     --accent: #f9a8d4;
-    --card: #292524;
-    --page-image: url("/backgrounds/cat-corner-pattern-phone-dark.svg");
+    --card: #2b2631;
+    --page-image: url("/backgrounds/cat-corner-pattern-dark-phone.svg");
   }
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 768px) {
   :root {
-    --page-image: url("/backgrounds/cat-corner-pattern-desktop-dark.svg");
+    --page-image: url("/backgrounds/cat-corner-pattern-dark-desktop.svg");
   }
 }
 
@@ -65,35 +59,8 @@ body {
   background: var(--page-image) bottom right / cover no-repeat;
 }
 
-/* The centered column shared by the header, page and footer. */
+/* Fills the screen, with the same side margins for the header, page and footer. */
 .page-column {
   width: 100%;
-  max-width: 56rem;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-}
-
-/* Wide screens: move the column left just enough to clear the cat,
-   which starts 542 artwork pixels from the right edge. */
-@media (min-width: 1280px) {
-  .page-column {
-    margin-left: max(
-      0px,
-      min(
-        (100vw - 56rem) / 2,
-        100vw - 56rem - 542 * var(--art-scale)
-      )
-    );
-  }
-}
-
-/* Smaller screens: leave room under the footer so the cat shows there. */
-.cat-space {
-  padding-bottom: var(--cat-height);
-}
-
-@media (min-width: 1280px) {
-  .cat-space {
-    padding-bottom: 0;
-  }
+  padding-inline: clamp(1rem, 3vw, 3rem);
 }

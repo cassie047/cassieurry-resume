@@ -5,32 +5,32 @@ import { profile } from "@/content/profile";
 export default function Home() {
   return (
     <Card>
-      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-        {profile.name}
-      </h1>
-      <p className="mt-4 max-w-prose text-xl">{profile.intro}</p>
-      <div className="mt-8 space-y-1 text-muted">
-        <p>
-          {profile.degree}, {profile.school}
+      <div className="max-w-3xl lg:py-8">
+        <h1 className="text-5xl font-semibold tracking-tight sm:text-7xl">
+          {profile.name}
+        </h1>
+        <p className="mt-6 text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">
+          {profile.intro}
         </p>
-        <p>Expected graduation: {profile.graduation}</p>
-        <p>Looking for: {profile.lookingFor}</p>
-        <p>{profile.location}</p>
-      </div>
-      <div className="mt-8 flex flex-wrap gap-4">
-        <a
-          href={profile.resume}
-          download
-          className="rounded-md bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
-        >
-          Download resume
-        </a>
-        <Link
-          href="/projects"
-          className="rounded-md border border-accent px-4 py-2 font-medium text-accent hover:bg-accent hover:text-background"
-        >
-          See projects
-        </Link>
+        <p className="mt-6 text-muted">
+          Looking for a {profile.lookingFor} · Graduating {profile.graduation} ·{" "}
+          {profile.location}
+        </p>
+        <div className="mt-10 flex flex-wrap gap-4">
+          <a
+            href={profile.resume}
+            download
+            className="rounded-md bg-accent px-5 py-3 font-medium text-background hover:opacity-90"
+          >
+            Download resume
+          </a>
+          <Link
+            href="/projects"
+            className="rounded-md border border-accent px-5 py-3 font-medium text-accent hover:bg-accent hover:text-background"
+          >
+            See projects
+          </Link>
+        </div>
       </div>
     </Card>
   );

@@ -2,6 +2,7 @@
 const sizes = {
   "cat-sitting": { width: 104, height: 121 },
   "cat-on-terminal": { width: 192, height: 160 },
+  "cat-laptop": { width: 112, height: 106 },
   "cat-404": { width: 180, height: 62 },
 };
 
