@@ -7,6 +7,7 @@ export const profile = {
   email: "clurry@icloud.com",
   github: "https://github.com/cassie047",
   school: "University of Utah",
+  college: "John & Marcia Price College of Engineering",
   degree: "Bachelor of Science in Computer Science",
   graduation: "May 2028",
   lookingFor: "Summer 2027 software engineering internship",
