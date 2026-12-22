@@ -6,6 +6,7 @@ export const profile = {
   location: "Salt Lake City, UT",
   email: "clurry@icloud.com",
   github: "https://github.com/cassie047",
+  resume: "/Cassie_Urry_Resume.pdf",
   school: "University of Utah",
   college: "John & Marcia Price College of Engineering",
   degree: "Bachelor of Science in Computer Science",

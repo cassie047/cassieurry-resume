@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Cat from "@/components/Cat";
 import { profile } from "@/content/profile";
 
@@ -17,6 +18,21 @@ export default function Home() {
           <p>Expected graduation: {profile.graduation}</p>
           <p>Looking for: {profile.lookingFor}</p>
           <p>{profile.location}</p>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <a
+            href={profile.resume}
+            download
+            className="rounded-md bg-accent px-4 py-2 font-medium text-background hover:opacity-90"
+          >
+            Download resume
+          </a>
+          <Link
+            href="/projects"
+            className="rounded-md border border-accent px-4 py-2 font-medium text-accent hover:bg-accent hover:text-background"
+          >
+            See projects
+          </Link>
         </div>
       </div>
     </div>
