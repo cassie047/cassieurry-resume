@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Cat from "@/components/Cat";
 import { aboutParagraphs } from "@/content/about";
 import { coursework, jobs, skills, volunteering } from "@/content/experience";
@@ -13,7 +14,18 @@ export default function AboutPage() {
   return (
     <>
       <div className="flex flex-col gap-8 sm:flex-row-reverse sm:justify-between">
-        <Cat name="cat-sitting" className="h-auto w-28 shrink-0 self-start sm:w-40" />
+        <div className="flex shrink-0 items-end gap-6 sm:flex-col sm:items-center sm:justify-start">
+          <Image
+            src="/images/cassie-urry.jpg"
+            alt="Cassie Urry smiling, with long brown hair and tortoiseshell glasses"
+            width={457}
+            height={640}
+            sizes="(min-width: 640px) 208px, 160px"
+            loading="eager"
+            className="h-auto w-40 rounded-lg sm:w-52"
+          />
+          <Cat name="cat-sitting" className="h-auto w-24" />
+        </div>
         <div className="max-w-prose">
           <h1 className="text-4xl font-semibold tracking-tight">About</h1>
           <div className="mt-6 space-y-4">
@@ -38,8 +50,7 @@ export default function AboutPage() {
         {jobs.map((job) => (
           <div key={job.company} className="mt-4">
             <h3 className="font-semibold">
-              {job.company}
-              {job.title && `, ${job.title}`}
+              {job.company}, {job.title}
             </h3>
             <p className="text-muted">
               {job.dates} · {job.location}

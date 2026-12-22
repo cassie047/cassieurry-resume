@@ -20,7 +20,8 @@ export const jobs = [
   },
   {
     company: "Harmon’s Grocery",
-    dates: "July 2025 – Present",
+    title: "Fresh Cut Associate",
+    dates: "June 2025 – Present",
     location: "Midvale, UT",
     highlights: [
       "Prepare fresh produce in a prep kitchen and help customers",
