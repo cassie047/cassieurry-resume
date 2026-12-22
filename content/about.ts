@@ -1,7 +1,9 @@
 // Cassie’s own words for the About page. Do not rephrase.
 export const aboutParagraphs = [
-  "In a different universe, I would be a teacher. Education is what I am most interested in, and it breaks my heart a little to think about never teaching. However, I could not justify paying for a university degree to get a job that may never pay enough to live comfortably.",
-  "I hope to find my way to a career in EdTech (education technology). I still want to help students, and this is how I see my piece of the puzzle fitting into place.",
+  "I have always been tech savvy, and was always asking my dad questions about his work doing SEO and web development. I chose Computer Science as my major becasue I knew it would be challenging and that I could do it.",
+  "In 2024, while chosing a major, I had a prediction of how the field may look in the future. I thought a Computer Science degree would serve similarly to how a business degree does. It would be so versatile that it would allow me to work in many different fields. I was right!",
   "I love working with people. That was one of my biggest worries when I thought about a career in software engineering. I do not want to be stuck behind a screen in a dark room. I would much rather be problem solving with a team. In my group projects at school, I tend to take the lead. I would describe my leadership as letting others’ strengths show and moving projects forward in a collaborative effort.",
-  "I love learning. With the AI wave, it has felt like education is years behind the real world. However, this is beginning to change little by little. I find myself getting more and more excited to learn skills I can use in my internship. That is why I am so excited for future job opportunities and higher level projects.",
+  "I love learning. With the AI wave, it has felt like education is years behind the real world. However, this is beginning to change little by little. I find myself getting more and more excited to learn skills I can use in my internship.",
+  "After my Fall 2026 courses, I am starting to figure out the type of developer I want to be. AI can spit out perfect syntax better than I ever could, but I really do enjoy the meetings planning a project from the high level. That is what I envision engineers doing most in the future.",
+  "This is why I am so excited for future job opportunities and higher level projects.",
 ];
