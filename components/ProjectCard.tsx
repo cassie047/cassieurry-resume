@@ -2,7 +2,7 @@ import type { Project } from "@/content/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="rounded-lg border border-border p-6">
+    <article className="rounded-lg border border-border bg-card p-6 sm:p-8">
       <h2 className="text-2xl font-semibold">{project.title}</h2>
       <p className="mt-1 text-muted">
         {project.dates}

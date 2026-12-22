@@ -19,8 +19,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
+        <div className="page-background" />
         <Header />
-        <main className="mx-auto w-full max-w-4xl flex-1 px-6 py-16">
+        <main className="page-column flex-1 py-10 sm:py-16">
           {children}
         </main>
         <Footer />
