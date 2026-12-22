@@ -15,9 +15,9 @@ export default function Header() {
           <Link href="/projects" className="hover:text-accent">
             Projects
           </Link>
-          <a href={profile.resume} className="hover:text-accent">
+          <Link href="/resume" className="hover:text-accent">
             Resume
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
