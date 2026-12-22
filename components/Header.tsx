@@ -3,8 +3,8 @@ import { profile } from "@/content/profile";
 
 export default function Header() {
   return (
-    <header className="border-b border-border">
-      <div className="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+    <header className="border-b border-border bg-card">
+      <div className="page-column flex items-center justify-between py-4">
         <Link href="/" className="font-semibold hover:text-accent">
           {profile.name}
         </Link>

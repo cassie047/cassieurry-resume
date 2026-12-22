@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Card from "@/components/Card";
 import Cat from "@/components/Cat";
 import { profile } from "@/content/profile";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <>
+    <Card>
       <Cat name="cat-404" className="h-auto w-72 max-w-full" />
       <h1 className="mt-8 text-4xl font-semibold tracking-tight">
         Page not found
@@ -21,6 +22,6 @@ export default function NotFound() {
       >
         Go to the home page
       </Link>
-    </>
+    </Card>
   );
 }

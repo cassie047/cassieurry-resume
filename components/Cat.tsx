@@ -1,6 +1,5 @@
 // The original drawing sizes, so the page saves the right space while loading.
 const sizes = {
-  "cat-face": { width: 84, height: 60 },
   "cat-sitting": { width: 104, height: 121 },
   "cat-on-terminal": { width: 192, height: 160 },
   "cat-404": { width: 180, height: 62 },
